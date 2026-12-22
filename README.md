@@ -1,7 +1,8 @@
 # waitly-site
 
 Marketing, support and privacy site for the waitly iOS app (App Store Connect app 6796882485, source in
-the private `codyni123/waitly` repo). Plain HTML and CSS, no analytics, hosted on GitHub Pages from `main`.
+the private `codyni123/waitly` repo). Plain HTML and CSS, hosted on GitHub Pages from `main`.
+Every page carries the Google Analytics tag for the "Waitly site" property (`G-53017XLJZ5`), from `head()` in `build.py`.
 
 - Home: https://codyni123.github.io/waitly-site/ (App Store "Marketing URL")
 - Support: https://codyni123.github.io/waitly-site/support/ ("Support URL", and Settings → Help and contact)
@@ -15,6 +16,8 @@ policy), then `SUPPORT_EMAIL=... ./publish.sh`. Preview: build, then serve the p
 
 - **Release day:** set `APP_STORE` in `build.py` to the App Store link and publish. "Coming soon" becomes
   Apple's badge everywhere.
+- The privacy page's "This website" section (Google Analytics, GitHub Pages) is `WEBSITE` in `build.py`. Keep it true if
+  a tracker is added, removed or moved.
 - `parts/privacy.md` is a copy of the app's policy. Change the app's first; the two must match, and both must
   match the App Privacy answers and `PrivacyInfo.xcprivacy`.
 - The layout is the family's (Red 10, Cardful, Liar's Dice, ipose); the colors are the app's (`DESIGN.md`).

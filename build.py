@@ -19,6 +19,12 @@ TERMS = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 # "https://apps.apple.com/app/id6796882485" and rebuild: the App Store badge takes over.
 APP_STORE = None
 
+# The website's own section of the privacy page. It lives here, not in parts/privacy.md, because that file
+# must match the app's policy and the app has no Google Analytics.
+WEBSITE = """<h2>This website</h2>
+    <p>These web pages are separate from the app. They use Google Analytics to count visits and see which pages get read. It sets cookies in your browser and sends Google details such as the page address, your browser and device type, and an approximate location. Nothing from the waitly app is connected to it. To opt out, block cookies for this site or use a content blocker.</p>
+    <p>The site is hosted by GitHub Pages, which may keep standard server logs, such as IP addresses, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>"""
+
 FAQ = [
     ("Which spots are on waitly?", "A short list to start: 18 cafés, dessert shops, bakeries, taquerias and restaurants around Los Angeles, most of them known for a line. If yours is missing, write to us from the support page."),
     ("Where do the numbers come from?", "Live waits come from people at the spot, who report how long the line looks or time their own wait. When nobody has reported lately, waitly shows the usual wait for that day and hour in gray. Usual waits start as our own estimates and sharpen as reports come in."),
@@ -60,6 +66,14 @@ def head(title, about, path, up):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js), GA4 property "Waitly site" -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-53017XLJZ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-53017XLJZ5');
+</script>
 <title>{title}</title>
 <meta name="description" content="{about}">
 <link rel="canonical" href="{URL}{path}">
@@ -172,6 +186,8 @@ write("support/index.html", head("waitly: support", "Help with waitly: waits, re
 """ + footer("../"))
 
 effective, text = policy()
+assert text.count("<h2>Children</h2>") == 1
+text = text.replace("<h2>Children</h2>", WEBSITE + "\n    <h2>Children</h2>")
 write("privacy/index.html", head("waitly: privacy policy", "What waitly collects, why, who can see it, and how to "
       "delete it.", "privacy/", "../") + "</head>\n<body>\n" + nav("../") + f"""<main class="shell narrow prose">
     <div class="page-head"><h1>Privacy policy</h1><p class="updated">{effective}</p></div>
