@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://codyni123.github.io/waitly-site/sitemap.xml

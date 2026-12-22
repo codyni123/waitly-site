@@ -1,0 +1,25 @@
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reveal on scroll. The rail's screens appear together, so none are blank mid-swipe.
+  var els = document.querySelectorAll('.rv');
+  if (still || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      (e.target.matches('.screens') ? e.target.querySelectorAll('.rv') : [e.target]).forEach(function (el) { el.classList.add('in'); });
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { if (!el.closest('.screens')) io.observe(el); });
+  document.querySelectorAll('.screens').forEach(function (el) { io.observe(el); });
+  // The hero plays once: long, medium, short, then the alert. It rests on its last frame.
+  var hero = document.querySelector('.hero');
+  hero.dataset.step = 0;
+  setTimeout(function () { hero.dataset.step = 1; }, 1900);
+  setTimeout(function () { hero.dataset.step = 2; }, 3600);
+})();
+</script>
