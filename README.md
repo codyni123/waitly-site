@@ -20,13 +20,16 @@ policy), then `SUPPORT_EMAIL=... ./publish.sh`. Preview: build, then serve the p
   a tracker is added, removed or moved.
 - `parts/privacy.md` is a copy of the app's policy. Change the app's first; the two must match, and both must
   match the App Privacy answers and `PrivacyInfo.xcprivacy`.
-- The layout is the family's (Red 10, Cardful, Liar's Dice, ipose); the colors are the app's (`DESIGN.md`).
+- The look is waitly's own (December 2026): a drawn LA street (`parts/street.py`) whose line grows and shrinks
+  through the day, San Francisco, the app's own font (the system stack, nothing loaded; all six sites share it), light only.
   Green, orange and red are only ever a wait. Cyan is what you can tap.
 - Copy: short, sentence case, lowercase "waitly", no em dashes. Say when waits are simulated, never make up
   waits, ratings or quotes for a real spot outside a labeled demo screen (Bloom Matcha and Cha Cha Boba are
   fictional), and keep "18 spots" true.
-- Motion plays once and rests: the hero's wait goes 25, 12, 4 and an alert follows; each tile has one small
-  scene; sections ease in. Nothing pulses or loops, and it's all off under Reduce Motion.
+- The alerts band uses the app icon's turquoise (`#14c5db`) with dark text, never white.
+- The street is the only illustrated, colorful part. Everything below it uses the app's palette: white, cool gray, ink, one teal, with green, orange and red kept for waits;
+- Motion answers the visitor: the hero's slider moves the hour, the sky, the line and the wait together;
+  sections ease in once. Nothing pulses or loops, and it's all off under Reduce Motion.
 - `img/shots/` are the app's demo in the simulator, light and dark (`-appMode demo -openScreen …`).
 - The support address is a link, never visible text, and comes from `SUPPORT_EMAIL` at build time.
 - `img/appstore-badge.svg` is Apple's official badge artwork: don't restyle it.
